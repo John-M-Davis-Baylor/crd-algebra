@@ -1,0 +1,20 @@
+name = "CrdAlgebra"
+version = "0.1.0"
+keywords = ["math", "time-scales"]
+defaultTargets = ["Note"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+# Licensing is undecided for this draft.
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "TimeScales"
+git = "https://github.com/timescales-lean/TimeScales.git"
+rev = "2cf00f4df7d5cc5de6035358990a6fc4d5b1a8c2"
+
+[[lean_lib]]
+name = "Note"

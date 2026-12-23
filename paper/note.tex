@@ -1,0 +1,167 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[textwidth=6.1in,textheight=9.25in,centering]{geometry}
+\usepackage[hidelinks,pdfauthor={John M. Davis},pdftitle={When is C²\_rd closed under multiplication?}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\Delta}
+\newcommand{\rd}{\mathrm{rd}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\mul}{\mathcal M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\title{When is $C^2_{\mathrm{rd}}$ closed under multiplication?}
+\author{John M. Davis}
+\address{Department of Mathematics, Baylor University, Waco, TX 76798 USA}
+\renewcommand{\emailaddrname}{{\itshape Email}}
+\email{John\_M\_Davis@baylor.edu}
+\date{}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+On a time scale, the square of the coordinate detects whether the second
+rd-continuous delta class is closed under products. We give an exact test
+for each pair of factors and show that testing a single product detects
+every multiplier. When every right-scattered point is left-dense, the
+multipliers are exactly the functions in the class that take equal values
+at the two ends of each gap.
+\end{abstract}
+\maketitle
+
+\section{The product test}
+The coordinate $e(t)=t$ has constant delta derivative, yet $(e^2)^\D=e+\sigma$
+need not be delta differentiable. Which products retain second-order regularity?
+
+Let $\T$ be a time scale, $S=\T^\kappa$ its first truncation.
+Write $\sigma=\sigma_{\T}$, $\mu=\sigma-e$, and $f^\sigma=f\circ\sigma$.
+We follow the successive truncations of Bohner and Peterson
+\cite[Definition~1.27]{bp} and the regularity conventions of \cite{afts}.
+For a time scale $U$, $C^1_{\rd}(U)$ requires a delta derivative on
+$U^\kappa$ that is rd-continuous there relative to $U$.
+For real functions put
+\[
+ \B=C^1_{\rd}(S),\qquad
+ \A=C^2_{\rd}(\T)=\{f\in C^1_{\rd}(\T): f^\D\in\B\}.
+\]
+Membership in $\B$ refers to restriction to $S$, and is vacuous for
+$S=\varnothing$. In particular, $\mu\in\B$ tests $\mu_{\T}|_S$ with the
+calculus of $S$. The distinction from $\mu_S$ matters even for one gap.
+
+\begin{lemma}\label{restrict}
+If $f\in\A$, then $f|_S\in\B$ and $(f|_S)^{\D_S}=f^\D$ on $S^\kappa$.
+\end{lemma}
+\begin{proof}
+Off a possible new maximum of $S$, the forward jump and local neighborhoods
+agree. If a new maximum $b$ belongs to $S^\kappa$, it is left-dense.
+Set $u=f^\D|_S$, continuous on $S$ by delta differentiability there
+and continuity at isolated points. The function
+$F(s)=f(b)+\int_b^s u(r)\,\D_S r$ has derivative $u$ on $S^\kappa$.
+For $s<b$ in $S$, the mean value inequality on $[s,b]_S$ gives
+$(f-F)(s)=(f-F)(b)$ since the derivative vanishes before $b$ and the
+difference is continuous at $b$. Hence $f|_S=F$, including at $b$.
+Continuity of $u$ gives the required rd-continuity.
+\end{proof}
+
+\begin{thm}\label{pair}
+For $f,g\in\A$,
+\[
+ fg\in\A\quad\Longleftrightarrow\quad \mu f^\D g^\D\in\B .
+\]
+\end{thm}
+\begin{proof}
+The first-order class is closed under products. The delta product and
+shift rules \cite[Theorems~1.20 and~1.16]{bp} give
+\[
+ (fg)^\D=f^\D g+fg^\D+\mu f^\D g^\D.
+\]
+By Lemma~\ref{restrict}, both of the first two terms belong to $\B$.
+Subtracting them proves necessity, and adding them proves sufficiency.
+\end{proof}
+
+\section{Multipliers and the geometry of gaps}
+Call $f\in\A$ a multiplier if $fg\in\A$ for all $g\in\A$. Write
+$\mul$ for the set of multipliers.
+\begin{cor}\label{mult}
+For $f\in\A$,
+\[
+ f\in\mul\ \Longleftrightarrow\ ef\in\A\
+ \Longleftrightarrow\ \mu f^\D\in\B\
+ \Longleftrightarrow\ f^\sigma\in\B .
+\]
+The following four conditions are also equivalent.
+\[
+ \A\text{ is an algebra},\qquad e^2\in\A,\qquad
+ \mu\in\B,\qquad \sigma\in\B.
+\]
+\end{cor}
+\begin{proof}
+Use $e^\D=1$ in Theorem~\ref{pair}. If $\mu f^\D\in\B$, multiplication
+by any $g^\D\in\B$ preserves this regularity. The shift identity
+$f^\sigma=f+\mu f^\D$ and Lemma~\ref{restrict} give the last equivalence.
+Taking $f=e$ gives the square test, since $\mu\in\B$ makes the test in
+Theorem~\ref{pair} automatic for every pair. Also $\sigma=e+\mu$.
+\end{proof}
+
+In particular, an affine forward jump on $\T^\kappa$ suffices.
+At the left endpoint of a gap, a one-sided limit gives a pointwise test.
+
+\begin{thm}\label{gaps}
+If $f,g,fg\in\A$ and $t$ is left-dense and right-scattered, then
+$f^\D(t)g^\D(t)=0$. If every right-scattered point of $\T$ is left-dense,
+this vanishing at every such point also suffices for $fg\in\A$, given
+$f,g\in\A$. Under the latter assumption, for $f\in\A$,
+\[
+ f\in\mul\quad\Longleftrightarrow\quad f^2\in\A
+ \quad\Longleftrightarrow\quad f^\sigma=f\ \text{on }\T.
+\]
+\end{thm}
+\begin{proof}
+For $s<t$ in $\T$, $0\leq\mu(s)\leq t-s$. Thus $\mu f^\D g^\D$
+tends to zero from the left at $t$. By Theorem~\ref{pair} it is continuous
+on $S$, and $\mu(t)>0$. Conversely, under the stated assumption the
+obstruction vanishes identically. Taking $g=f$ forces $f^\D$ to vanish
+at every right-scattered point, which by the shift rule is equivalent to
+$f^\sigma=f$ and suffices for every product.
+\end{proof}
+
+\noindent\textbf{A terminal jump.}
+For $\T=[0,1]\cup\{2\}$, $S=[0,1]$ and $\mu_S=0$, yet
+$\mu_{\T}(1)=1$. The failure of closure here is recorded in \cite{afts}.
+Indeed $(e^2)^\D$ has left limit $2$ and value $3$ at $1$.
+Theorem~\ref{gaps} gives the exact multiplier condition $f(2)=f(1)$.
+
+\section{Scope of the Lean verification}
+Lean 4.36.0 checked the proofs against revision \lean{2cf00f4} of the
+Archive of Formalized Time Scales (AFTS)~\cite{afts}. The declarations
+below belong to the namespace \lean{CrdAlgebra}.
+\begin{itemize}
+\item In \lean{Note/Main.lean}, \lean{restrict\_first} uses the AFTS compatibility
+theorem for iterated derivatives. The declaration \lean{product\_iff} proves
+Theorem~\ref{pair}. The three multiplier tests in Corollary~\ref{mult} are
+\lean{multiplier\_iff\_coordinate}, \lean{multiplier\_iff\_mu} and
+\lean{multiplier\_iff\_shift}. The corresponding closure tests are
+\lean{closed\_iff\_square}, \lean{closed\_iff\_mu} and \lean{closed\_iff\_sigma}.
+\item In \lean{Note/Gaps.lean}, \lean{zero\_at\_gap} proves necessity at a
+single gap. The declarations \lean{product\_iff\_at\_gaps},
+\lean{multiplier\_iff\_square} and \lean{multiplier\_iff\_at\_gaps} complete
+Theorem~\ref{gaps}. For the terminal jump, \lean{terminal\_square\_derivative}
+checks the left limit and the value at $1$, and \lean{terminal\_multiplier}
+proves the condition $f(2)=f(1)$.
+\end{itemize}
+The audit of all 23 declarations reports only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}.
+
+\subsection*{Acknowledgment}
+OpenAI Codex assisted in developing the proofs, writing and checking the
+Lean formalization, and drafting this note.
+
+\begin{thebibliography}{9}
+\bibitem{bp} M. Bohner and A. Peterson, \emph{Dynamic Equations on Time Scales:
+An Introduction with Applications}, Birkh\"auser, Boston, 2001.
+\bibitem{afts} Archive of Formalized Time Scales, \href{https://github.com/timescales-lean/TimeScales/blob/2cf00f4df7d5cc5de6035358990a6fc4d5b1a8c2/TimeScales/Taylor.lean}{\emph{Higher derivatives, Leibniz formula, and Taylor’s formula on time scales}}, Lean source, revision \texttt{2cf00f4}.
+\end{thebibliography}
+\end{document}
