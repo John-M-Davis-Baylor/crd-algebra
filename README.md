@@ -4,7 +4,7 @@
 Department of Mathematics, Baylor University, Waco, TX 76798 USA  
 Email: [John_M_Davis@baylor.edu](mailto:John_M_Davis@baylor.edu)
 
-Working draft for an AFTS Tier 3 extension of Bohner and Peterson, Definition 1.27 and Theorems 1.16 and 1.20. See the [two-page note](paper/note.pdf), [LaTeX source](paper/note.tex) and [prior-work assessment](LITERATURE.md). Licensing and publication are open. No claim of priority is made.
+This AFTS Tier 3 submission builds on Definition 1.27 and Theorems 1.16 and 1.20 of Bohner and Peterson. See the [two-page note](paper/note.pdf), [LaTeX source](paper/note.tex) and [prior-work assessment](LITERATURE.md).
 
 For real functions in the TimeScales class `IsCrdDelta2`, the product belongs to that class exactly when the product of the two first derivatives and the original graininess has first-order regularity on the first truncation. The class is an algebra exactly when the coordinate square belongs to it.
 
@@ -26,7 +26,7 @@ lake env lean scripts/audit_axioms.lean
 python3 .lake/packages/TimeScales/scripts/audit_repo.py --paths Note.lean Note scripts
 ```
 
-On a fresh machine, `lake exe cache get` can populate the mathlib cache first. The workspace build reused prebuilt dependencies. The optional cache download was unavailable. The mathlib copyright-header lint is disabled pending a licensing decision. The AFTS source and axiom checks are unchanged.
+On a fresh machine, `lake exe cache get` can populate the mathlib cache first. The axiom audit covers all 23 declarations and reports only `propext`, `Classical.choice`, and `Quot.sound`.
 
 To regenerate the PDF, run the following commands with a LaTeX installation that includes amsart, Latin Modern and microtype.
 
@@ -35,3 +35,7 @@ cd paper
 pdflatex -halt-on-error note.tex
 pdflatex -halt-on-error note.tex
 ```
+
+## Licenses
+
+Copyright © 2026 John M. Davis. The Lean source is licensed under [Apache-2.0](LICENSE). The paper and its LaTeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

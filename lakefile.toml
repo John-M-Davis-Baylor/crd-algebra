@@ -7,8 +7,6 @@ defaultTargets = ["Note"]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
-# Licensing is undecided for this draft.
-weak.linter.style.header = false
 maxSynthPendingDepth = 3
 
 [[require]]
